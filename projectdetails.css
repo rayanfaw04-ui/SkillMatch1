@@ -1,0 +1,199 @@
+:root {
+    --primary: #7b6cff;
+    --secondary: #9fd3ff;
+    --lavender: #cdbbff;
+    --dark: #2f2f5a;
+    --radius: 25px;
+    --font: 'Cairo', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: var(--font);
+}
+
+body {
+      background-color: #9d8ddd;
+    color: var(--dark);
+    padding-top: 160px;
+}
+
+ /* NAVBAR */
+.navbar-floating {
+    position: fixed;
+    top: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 50px;
+    background:  #cdbbffde;
+    border-radius: var(--radius);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    z-index: 1000;
+    width: 80%;
+    max-width: 1500px;
+    height: 100px;
+    transition: all 0.3s ease;
+    direction: rtl;
+}
+
+.nav-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.nav-left img {
+    width: 55px;
+}
+
+.site-name {
+   font-family: 'Lobster', cursive;
+    font-size: 30px;
+    font-weight: 400;
+    letter-spacing: 1px;
+    color: var(--dark);
+}
+
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.nav-right a {
+    text-decoration: none;
+    font-size: 20px;
+    color: var(--dark);
+    transition: 0.3s;
+    font-weight: bolder;
+}
+
+.nav-right a:hover {
+    color: var(--primary);
+}
+
+/* CONTAINER */
+.container {
+    width: 85%;
+    max-width: 1100px;
+    margin: auto;
+}
+
+/* PROJECT DETAILS */
+.project-details {
+    background: white;
+    padding: 55px;
+    border-radius: var(--radius);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.12);
+}
+
+/* HEADER */
+.company-header {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.company-header img {
+    width: 180px;
+    border-radius: 20px;
+    margin-bottom: 25px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+}
+
+.company-header h1 {
+    font-size: 40px;
+    color: var(--primary);
+}
+
+/* SECTIONS */
+.detail-section {
+    margin-bottom: 40px;
+}
+
+.detail-section h2 {
+    font-size: 28px;
+    margin-bottom: 15px;
+}
+
+.detail-section p {
+    font-size: 22px;
+    line-height: 1.9;
+}
+
+/* SKILLS */
+.skills-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.skill {
+    background: linear-gradient(135deg, var(--lavender), var(--secondary));
+    padding: 10px 22px;
+    border-radius: 30px;
+    font-size: 18px;
+    font-weight: 700;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+}
+
+/* INFO GRID */
+.detail-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 25px;
+    margin-top: 40px;
+}
+
+.mini-box {
+    background: linear-gradient(135deg, var(--lavender), var(--secondary));
+    padding: 30px;
+    border-radius: var(--radius);
+    text-align: center;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+}
+
+.mini-box h3 {
+    font-size: 22px;
+    margin-bottom: 10px;
+}
+
+.mini-box p {
+    font-size: 20px;
+    font-weight: 700;
+}
+
+/* EMAIL */
+.contact-email {
+    margin-top: 55px;
+    text-align: center;
+}
+
+.contact-email a {
+    background: var(--primary);
+    color: white;
+    padding: 16px 40px;
+    border-radius: 35px;
+    font-size: 20px;
+    font-weight: 800;
+    text-decoration: none;
+    box-shadow: 0 12px 25px rgba(123,108,255,0.45);
+    transition: 0.3s;
+}
+
+.contact-email a:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 35px rgba(123,108,255,0.6);
+}
+
+/* RESPONSIVE */
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .project-details { padding: 35px 25px; }
+    .company-header h1 { font-size: 32px; }
+    .detail-section p { font-size: 18px; }
+}

@@ -1,0 +1,139 @@
+ :root {
+      --blue: #4d7cff;
+      --purple: #8a6cff;
+      --bg: #f5f7ff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --radius: 25px;
+    }
+
+    * { box-sizing: border-box; font-family: "Cairo", sans-serif; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      background-color: #9d8ddd;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1000px;
+      margin: auto;
+      padding: 40px 0;
+    }
+
+    .profile-header {
+      display: flex;
+      gap: 30px;
+      background: white;
+      border-radius: var(--radius);
+      padding: 30px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 30px;
+      transition: transform 0.3s ease;
+    }
+
+    .profile-header:hover {
+      transform: translateY(-4px);
+    }
+
+    .profile-photo {
+      flex: 0 0 200px;
+      height: 200px;
+      border-radius: 50%;
+      overflow: hidden;
+    }
+
+    .profile-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .profile-info {
+      flex: 1;
+      min-width: 250px;
+    }
+
+    .profile-info h2 {
+      margin: 0 0 10px;
+      color: var(--purple);
+      font-size: 1.8rem;
+    }
+
+    .profile-info span {
+      display: inline-block;
+      margin-bottom: 10px;
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    .stars {
+      color: #fbbf24;
+      margin-bottom: 12px;
+      font-size: 1.2rem;
+    }
+
+    .profile-info p {
+      line-height: 1.6;
+      color: var(--text);
+    }
+
+    .about-section {
+      background: white;
+      padding: 30px;
+      border-radius: var(--radius);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+    }
+
+    .about-section h3 {
+      margin-top: 0;
+      color: var(--purple);
+    }
+
+    .about-section p {
+      line-height: 1.6;
+      color: var(--text);
+    }
+
+    .cv-btn {
+      margin-top: 20px;
+      display: inline-block;
+      padding: 12px 25px;
+      border-radius: 30px;
+      background: linear-gradient(135deg, #8a6cff, #4d7cff);
+      color: white;
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+   @media (max-width: 500px) {
+  .container {
+    padding: 20px 10px;
+  }
+
+  .profile-info h2 {
+    font-size: 1.5rem;
+  }
+
+  .profile-info span {
+    font-size: 0.9rem;
+  }
+
+  .stars {
+    font-size: 1rem;
+  }
+
+  .about-section {
+    padding: 20px;
+  }
+
+  .cv-btn {
+    padding: 10px 20px;
+    font-size: 0.95rem;
+  }
+}

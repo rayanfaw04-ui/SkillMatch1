@@ -1,0 +1,248 @@
+ :root {
+      --blue: #4d7cff;
+      --purple: #8a6cff;
+      --green: #28a745;
+      --red: #dc3545;
+      --bg: #f5f7ff;
+      --text: #1f2937;
+      --muted: #6b7280;
+          --primary: #7b6cff;
+          --dark: #3a2f7a;
+
+      --radius: 25px;
+    }
+
+    * { box-sizing: border-box; font-family: "Cairo", sans-serif; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    /* NAVBAR */
+.navbar-floating {
+    position: fixed;
+    top: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 50px;
+    background:  #cdbbffde;
+    border-radius: var(--radius);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    z-index: 1000;
+    width: 80%;
+    max-width: 1500px;
+    height: 100px;
+    transition: all 0.3s ease;
+    direction: rtl;
+}
+
+.nav-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.nav-left img {
+    width: 55px;
+}
+
+.site-name {
+    font-family: 'Lobster', cursive;
+    font-size: 30px;
+    font-weight: 400;
+    letter-spacing: 1px;
+color: var(--dark);
+}
+
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.nav-right a {
+    text-decoration: none;
+    font-size: 20px;
+    color: var(--dark);
+    transition: 0.3s;
+    font-weight: bolder;
+}
+
+.nav-right a:hover {
+    color: var(--primary);
+}
+    .container {
+      width: 90%;
+      max-width: 700px;
+      margin: 50px auto;
+      background: white;
+      padding: 40px 30px;
+      border-radius: var(--radius);
+      box-shadow: 0 12px 25px rgba(0,0,0,0.12);
+      position: relative;
+      overflow: hidden;
+      margin-top: 150px;
+    }
+
+    /* Animated gradient background */
+    .container::before {
+      content: "";
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: linear-gradient(45deg, var(--blue), var(--purple), var(--green));
+      background-size: 400% 400%;
+      animation: gradientMove 15s ease infinite;
+      z-index: -1;
+      filter: blur(60px);
+      
+    }
+
+    @keyframes gradientMove {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    h1 {
+      text-align: center;
+      color: var(--purple);
+      margin-bottom: 30px;
+      font-size: 2.2rem;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    label {
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    input[type="number"],
+    input[type="file"],
+    select,
+    textarea {
+      padding: 12px 15px;
+      border-radius: 12px;
+      border: 1px solid #ddd;
+      font-size: 1rem;
+      width: 100%;
+      transition: all 0.3s ease;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 8px rgba(77,124,255,0.4);
+      outline: none;
+    }
+
+    
+
+    .form-row {
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .form-row > div { flex: 1; min-width: 150px; }
+
+    button {
+      padding: 14px;
+      border: none;
+      border-radius: 30px;
+      background: linear-gradient(135deg, var(--blue), var(--purple));
+      color: white;
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    button:hover {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+    }
+
+    .error-msg {
+      color: var(--red);
+      font-size: 0.85rem;
+      display: none;
+      margin-top: -8px;
+    }
+
+    .success-msg {
+      color: var(--green);
+      font-size: 0.95rem;
+      text-align: center;
+      display: none;
+      margin-bottom: 10px;
+    }
+    /* ===== RESPONSIVE ===== */
+@media(max-width: 900px){
+  .container {
+    padding: 30px 20px;
+    margin-top: 120px;
+  }
+
+  h1 {
+    font-size: 1.9rem;
+  }
+
+  input[type="text"],
+  input[type="email"],
+  input[type="tel"],
+  input[type="number"],
+  input[type="file"],
+  select,
+  textarea {
+    font-size: 0.95rem;
+    padding: 10px 12px;
+  }
+
+  button {
+    font-size: 1rem;
+    padding: 12px;
+  }
+
+  .form-row {
+    gap: 10px;
+  }
+}
+
+@media(max-width: 600px){
+  .navbar-floating {
+    flex-direction: column;
+    gap: 10px;
+    padding: 15px 20px;
+    width: 90%;
+  }
+
+  .nav-right {
+    justify-content: center;
+    gap: 15px;
+  }
+
+  h1 {
+    font-size: 1.6rem;
+  }
+
+  .form-row > div {
+    min-width: 100%;
+  }
+}

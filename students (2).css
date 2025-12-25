@@ -1,0 +1,370 @@
+:root {
+  --dark: #3a2f7a;
+      --blue: #4d7cff;
+      --purple: #8a6cff;
+      --bg: #f5f7ff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --primary: #8a6cff;
+      --radius: 25px;
+
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: "Cairo", sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+/* NAVBAR */
+.navbar-floating {
+    position: fixed;
+    top: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 50px;
+    background:  #cdbbffde;
+    border-radius: var(--radius);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    z-index: 1000;
+    width: 80%;
+    max-width: 1500px;
+    height: 100px;
+    transition: all 0.3s ease;
+    direction: rtl;
+}
+
+.nav-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.nav-left img {
+    width: 55px;
+}
+
+.site-name {
+     font-family: 'Lobster', cursive;
+    font-size: 30px;
+    font-weight: 400;
+    letter-spacing: 1px;
+    color: var(--dark);
+}
+
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.nav-right a {
+    text-decoration: none;
+    font-size: 20px;
+    color: var(--dark);
+    transition: 0.3s;
+    font-weight: bolder;
+}
+
+.nav-right a:hover {
+    color: var(--primary);
+}
+
+    .container {
+      width: 90%;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+.students-filters {
+  display: flex;
+  gap: 15px;
+  margin: 40px auto;
+  flex-wrap: wrap;
+}
+
+.students-filters input,
+.students-filters select {
+  flex: 1;
+  padding: 14px;
+  border-radius: 12px;
+  border: 3px solid #611c50;
+  font-family: "Cairo", sans-serif;
+  font-size: 1rem;
+  background-color: #c4bddb;
+  outline: none;
+}
+
+
+    /* ===== Page Header ===== */
+    .page-header {
+      text-align: center;
+      padding: 60px 20px 30px;
+      margin-top: 100px;
+    }
+
+    .page-header h1 {
+      font-size: 2.5rem;
+      color: var(--purple);
+      margin-bottom: 10px;
+    }
+
+    .page-header p {
+      max-width: 650px;
+      margin: auto;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    /* ===== Students Grid ===== */
+    .students-grid {
+display: grid;
+  grid-template-columns: repeat(auto-fill, 260px); /* حجم ثابت لكل كارد */
+  justify-content: start; /* يبدأ من اليسار أو center لو تحبي */
+  gap: 25px;
+  margin-bottom: 80px;
+  margin-right: 40px;
+    }
+
+    .student-card {
+      background: white;
+      border-radius: var(--radius);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+      overflow: hidden;
+      transition: transform 0.3s ease;
+    }
+
+    .student-card:hover {
+      transform: translateY(-6px);
+     box-shadow: 0 25px 20px rgba(65, 51, 119, 0.3);
+    }
+
+    .student-card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+
+    .student-info {
+      padding: 18px;
+      text-align: center;
+    }
+
+    .student-info h3 {
+      margin: 0;
+      font-size: 1.2rem;
+      color: var(--purple);
+    }
+
+    .student-info span {
+      display: block;
+      margin: 6px 0 10px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .stars {
+      color: #fbbf24;
+      margin-bottom: 14px;
+      font-size: 1.1rem;
+    }
+
+    .profile-btn {
+      display: inline-block;
+      padding: 10px 22px;
+      border-radius: 30px;
+      background: linear-gradient(135deg, var(--blue), var(--purple));
+      color: white;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+
+    .top-skills {
+  margin: 60px auto;
+  text-align: center;
+}
+
+.skills-list {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.skills-list span {
+  padding: 10px 20px;
+  background: linear-gradient(135deg, #b3d9ff, #c8a2c8);
+  color: white;
+  border-radius: 25px;
+  font-weight: 700;
+}
+
+.no-match {
+  text-align: center;
+  margin: 60px auto;
+  background: #f3f2fb;
+  padding: 40px;
+  border-radius: 20px;
+}
+
+.skills-list span:hover{
+    transform: translateY(-6px);
+}
+
+/* ===== Tooltip Styles for Top Skills ===== */
+.skills-list span {
+  position: relative; /* ضروري للtooltip */
+  padding: 10px 20px;
+  background: linear-gradient(135deg, #b3d9ff, #c8a2c8);
+  color: white;
+  border-radius: 25px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.skills-list span:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 8px 20px rgba(138, 108, 255, 0.4);
+}
+
+/* Tooltip Box */
+.skills-list span::after {
+  content: attr(data-tooltip); /* نص التول تيب */
+  position: absolute;
+  bottom: 120%; /* فوق العنصر */
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: rgba(138, 108, 255, 0.95); /* بنفسجي شفاف */
+  color: #fff;
+  padding: 8px 14px;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  z-index: 100;
+}
+
+/* السهم الصغير أسفل التولتيب */
+.skills-list span::before {
+  content: '';
+  position: absolute;
+  bottom: 110%;
+  left: 50%;
+  transform: translateX(-50%);
+  border-width: 6px;
+  border-style: solid;
+  border-color: rgba(138, 108, 255, 0.95) transparent transparent transparent;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+/* إظهار التولتيب عند hover */
+.skills-list span:hover::after,
+.skills-list span:hover::before {
+  opacity: 1;
+  transform: translateX(-50%) translateY(-5px);
+}
+
+
+.floating-add-btn {
+  position: fixed;
+  bottom: 25px;
+  left: 25px;
+  background: linear-gradient(135deg, #c8a2c8, #8bbcff);
+  color: rgb(71, 64, 64);
+  padding: 22px 22px;
+  border-radius: 30px;
+  font-weight: 800;
+  text-decoration: none;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+  z-index: 999;
+}
+
+.floating-add-btn:hover{
+     transform: translateY(-6px);
+}
+
+.student-card.no-hover:hover {
+  transform: none;  /* منع التكبير */
+  box-shadow: 0 8px 20px rgba(0,0,0,0.06); /* ظل افتراضي */
+}
+
+   /* ===== RESPONSIVE ===== */
+@media(max-width: 900px){
+  .students-grid {
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); /* يقلص حجم الكارد */
+    justify-content: center;
+    gap: 20px;
+  }
+
+  .student-card img {
+    height: 150px; /* يقلص الصورة داخل الكارد */
+  }
+
+  .student-info h3 {
+    font-size: 1rem;
+  }
+
+  .student-info span,
+  .stars {
+    font-size: 0.85rem;
+  }
+
+  .profile-btn {
+    font-size: 0.85rem;
+    padding: 8px 18px;
+  }
+
+  .students-filters input,
+  .students-filters select {
+    font-size: 0.9rem;
+    padding: 12px;
+  }
+}
+
+@media(max-width: 600px){
+  .navbar-floating {
+    flex-direction: column;
+    gap: 10px;
+    padding: 15px 20px;
+    width: 90%;
+  }
+
+  .nav-right {
+    justify-content: center;
+    gap: 15px;
+  }
+
+  .page-header h1 {
+    font-size: 1.8rem;
+  }
+
+  .page-header p {
+    font-size: 0.9rem;
+  }
+
+  .skills-list span {
+    font-size: 0.8rem;
+    padding: 8px 15px;
+  }
+
+  .floating-add-btn {
+    padding: 18px 18px;
+    font-size: 0.9rem;
+  }
+}
+
+    
